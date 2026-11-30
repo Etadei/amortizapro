@@ -35,7 +35,7 @@ export function Home({ onPdf, onManual, onRestore, temContratos, onVoltar }: {
   return (
     <div className="flex min-h-[80dvh] flex-col justify-center space-y-6">
       <div className="text-center">
-        <img src="/pwa-192x192.png" alt="" className="mx-auto mb-3 h-16 w-16 rounded-2xl shadow" />
+        <img src={`${import.meta.env.BASE_URL}pwa-192x192.png`} alt="" className="mx-auto mb-3 h-16 w-16 rounded-2xl shadow" />
         <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">AmortizaPro</h1>
         <p className="mt-1 text-sm text-slate-500">Gestão e simulação de amortização extraordinária — padrão Caixa (SAC)</p>
       </div>
