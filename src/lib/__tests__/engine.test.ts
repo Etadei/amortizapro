@@ -15,6 +15,7 @@ describe.runIf(hasPdf)('proposta Caixa real', () => {
     expect(dados.prazoTotal).toBe(420)
     expect(dados.sistema).toBe('SAC')
     expect(dados.taxaEfetivaAnual).toBe(11.19)
+    expect(dados.cet).toBe(12.24)
     expect(dados.data1aPrestacao).toBe('2026-12-25')
     expect(dados.taxaAdm).toBe(25)
     expect(dados.seguroDFI).toBe(64.02)

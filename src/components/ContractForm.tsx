@@ -26,6 +26,7 @@ export function contratoDeExtraidos(x: DadosExtraidos): Contrato {
     sistema: x.sistema ?? 'SAC',
     taxaNominalAnual: x.taxaNominalAnual ?? NaN,
     taxaEfetivaAnual: x.taxaEfetivaAnual ?? NaN,
+    cet: x.cet,
     data1aPrestacao: x.data1aPrestacao ?? c.data1aPrestacao,
     taxaAdm: x.taxaAdm ?? 25,
     seguroDFI: x.seguroDFI ?? 0,
@@ -110,6 +111,9 @@ export function ContractForm({ inicial, avisos = [], onSave, onCancel, titulo }:
             <NumberInput decimals={2} suffix="%" value={c.taxaEfetivaAnual} onChange={(v) => set('taxaEfetivaAnual', v ?? NaN)} />
           </Field>
         </div>
+        <Field label="CET a.a. (Custo Efetivo Total)" hint="Informativo — inclui juros, seguros e tarifas; não entra no cálculo da parcela.">
+          <NumberInput decimals={2} suffix="%" value={c.cet ?? NaN} onChange={(v) => set('cet', Number.isFinite(v) ? v : undefined)} />
+        </Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Data da 1ª prestação">
             <input type="date" className={inputCls} value={c.data1aPrestacao} onChange={(e) => set('data1aPrestacao', e.target.value)} />

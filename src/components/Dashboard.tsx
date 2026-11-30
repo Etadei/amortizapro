@@ -81,7 +81,7 @@ export function Dashboard({ data, store, onChange, onEditContrato, onNovo, onSel
           ) : (
             <h1 className="truncate text-xl font-extrabold text-slate-900">{c.nome}</h1>
           )}
-          <div className="text-xs text-slate-500">{fmtBRL(c.valorFinanciamento)} · {c.prazoTotal} meses · {fmtPct(c.taxaNominalAnual, 4)} a.a. nominal</div>
+          <div className="text-xs text-slate-500">{fmtBRL(c.valorFinanciamento)} · {c.prazoTotal} meses · {fmtPct(c.taxaNominalAnual, 4)} a.a. nominal · {fmtPct(c.taxaEfetivaAnual, 2)} efetiva{c.cet ? ` · CET ${fmtPct(c.cet, 2)}` : ''}</div>
         </div>
         <Button variant="secondary" className="!min-h-10 shrink-0 !px-3" onClick={() => setMenu(true)} aria-label="Menu">☰</Button>
       </header>

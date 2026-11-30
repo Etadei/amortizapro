@@ -9,6 +9,7 @@ export interface DadosExtraidos {
   taxaNominalAnual?: number
   taxaNominalExibida?: number
   taxaEfetivaAnual?: number
+  cet?: number
   data1aPrestacao?: string
   taxaAdm?: number
   seguroDFI?: number
@@ -98,6 +99,7 @@ export function parseCaixaText(raw: string): DadosExtraidos {
 
   const nominal = pct(text, ['Juros nominais', 'Taxa (?:de juros )?nominal(?: anual)?', 'Nominal'])
   const efetiva = pct(text, ['Juros efetivos', 'Taxa (?:de juros )?efetiva(?: anual)?', 'Efetiva'])
+  const cet = pct(text, ['CET', 'Custo Efetivo Total(?: - CET)?'])
 
   let data1a = planilha[0]?.vencimento ? brDateToIso(planilha[0].vencimento) : undefined
   if (!data1a) {
@@ -144,6 +146,7 @@ export function parseCaixaText(raw: string): DadosExtraidos {
     taxaNominalAnual,
     taxaNominalExibida: num(nominal),
     taxaEfetivaAnual: num(efetiva),
+    cet: num(cet),
     data1aPrestacao: data1a,
     taxaAdm: num(taxaAdm),
     seguroDFI: num(seguroDFI),

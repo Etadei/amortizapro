@@ -20,6 +20,8 @@ export interface Contrato {
   taxaNominalAnual: number
   /** % a.a. */
   taxaEfetivaAnual: number
+  /** Custo Efetivo Total % a.a. (informativo) */
+  cet?: number
   /** ISO yyyy-mm-dd */
   data1aPrestacao: string
   taxaAdm: number
